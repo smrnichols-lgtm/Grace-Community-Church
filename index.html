@@ -1,1165 +1,1244 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Grace Community Church</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
- 
-    :root {
-      --navy: #1a2e4a;
-      --gold: #c9a84c;
-      --gold-light: #e8c97a;
-      --cream: #faf7f2;
-      --gray: #6b7280;
-      --light-gray: #f3f4f6;
-      --white: #ffffff;
-    }
- 
-    body {
-      font-family: 'Georgia', serif;
-      color: #333;
-      background: var(--white);
-    }
- 
-    /* NAV */
-    nav {
-      background: var(--navy);
-      padding: 0 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.25);
-    }
- 
-    .nav-logo {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 1rem 0;
-      text-decoration: none;
-    }
- 
-    .nav-logo .cross {
-      width: 28px;
-      height: 28px;
-      position: relative;
-    }
- 
-    .nav-logo .cross::before,
-    .nav-logo .cross::after {
-      content: '';
-      background: var(--gold);
-      position: absolute;
-      border-radius: 2px;
-    }
- 
-    .nav-logo .cross::before {
-      width: 6px; height: 100%;
-      left: 50%; transform: translateX(-50%);
-    }
- 
-    .nav-logo .cross::after {
-      width: 100%; height: 6px;
-      top: 35%;
-    }
- 
-    .nav-logo span {
-      color: var(--white);
-      font-size: 1.2rem;
-      font-weight: bold;
-      letter-spacing: 0.5px;
-    }
- 
-    .nav-logo span em {
-      color: var(--gold);
-      font-style: normal;
-    }
- 
-    .nav-links {
-      display: flex;
-      gap: 0.25rem;
-      list-style: none;
-    }
- 
-    .nav-links a {
-      color: rgba(255,255,255,0.8);
-      text-decoration: none;
-      padding: 0.5rem 0.9rem;
-      border-radius: 4px;
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.9rem;
-      transition: all 0.2s;
-    }
- 
-    .nav-links a:hover { color: var(--gold); background: rgba(255,255,255,0.05); }
- 
-    .nav-cta {
-      background: var(--gold);
-      color: var(--navy) !important;
-      font-weight: bold;
-      border-radius: 20px !important;
-      padding: 0.5rem 1.2rem !important;
-    }
- 
-    .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
- 
-    /* HERO */
-    .hero {
-      background: linear-gradient(135deg, var(--navy) 0%, #2d4a6e 50%, #1a2e4a 100%);
-      position: relative;
-      overflow: hidden;
-      min-height: 90vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 4rem 2rem;
-    }
- 
-    .hero-bg-pattern {
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(circle at 20% 80%, rgba(201,168,76,0.12) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(201,168,76,0.08) 0%, transparent 50%);
-    }
- 
-    .hero-cross-bg {
-      position: absolute;
-      width: 320px;
-      height: 320px;
-      opacity: 0.04;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-    }
- 
-    .hero-cross-bg::before, .hero-cross-bg::after {
-      content: '';
-      background: var(--white);
-      position: absolute;
-      border-radius: 8px;
-    }
- 
-    .hero-cross-bg::before { width: 48px; height: 100%; left: 50%; transform: translateX(-50%); }
-    .hero-cross-bg::after  { width: 100%; height: 48px; top: 35%; }
- 
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 760px;
-    }
- 
-    .hero-eyebrow {
-      display: inline-block;
-      color: var(--gold);
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
-      border: 1px solid rgba(201,168,76,0.4);
-      padding: 0.3rem 1rem;
-      border-radius: 20px;
-    }
- 
-    .hero h1 {
-      font-size: clamp(2.5rem, 6vw, 4.5rem);
-      color: var(--white);
-      line-height: 1.15;
-      margin-bottom: 1.5rem;
-      font-weight: normal;
-    }
- 
-    .hero h1 span {
-      color: var(--gold);
-      font-style: italic;
-    }
- 
-    .hero p {
-      color: rgba(255,255,255,0.75);
-      font-size: 1.2rem;
-      line-height: 1.7;
-      margin-bottom: 2.5rem;
-      font-family: 'Helvetica Neue', sans-serif;
-    }
- 
-    .hero-buttons {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
- 
-    .btn-primary {
-      background: var(--gold);
-      color: var(--navy);
-      padding: 0.9rem 2rem;
-      border-radius: 30px;
-      text-decoration: none;
-      font-weight: bold;
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.95rem;
-      transition: all 0.2s;
-      display: inline-block;
-    }
- 
-    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
- 
-    .btn-outline {
-      border: 2px solid rgba(255,255,255,0.4);
-      color: var(--white);
-      padding: 0.9rem 2rem;
-      border-radius: 30px;
-      text-decoration: none;
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.95rem;
-      transition: all 0.2s;
-      display: inline-block;
-    }
- 
-    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
- 
-    /* SCROLL INDICATOR */
-    .hero-scroll {
-      position: absolute;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.4rem;
-      color: rgba(255,255,255,0.4);
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.75rem;
-      letter-spacing: 1px;
-    }
- 
-    .scroll-dot {
-      width: 6px;
-      height: 6px;
-      background: rgba(255,255,255,0.4);
-      border-radius: 50%;
-      animation: bounce 1.6s infinite;
-    }
- 
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); opacity: 0.4; }
-      50% { transform: translateY(6px); opacity: 0.8; }
-    }
- 
-    /* SECTION SCAFFOLDING */
-    section { padding: 5rem 2rem; }
- 
-    .section-label {
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.75rem;
-    }
- 
-    .section-title {
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      color: var(--navy);
-      margin-bottom: 1rem;
-      font-weight: normal;
-      line-height: 1.2;
-    }
- 
-    .section-sub {
-      color: var(--gray);
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 1rem;
-      line-height: 1.7;
-      max-width: 520px;
-    }
- 
-    .container { max-width: 1100px; margin: 0 auto; }
- 
-    /* ANNOUNCE BANNER */
-    .announce {
-      background: var(--gold);
-      padding: 0.8rem 2rem;
-      text-align: center;
-    }
- 
-    .announce p {
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.9rem;
-      color: var(--navy);
-      font-weight: 600;
-    }
- 
-    .announce a { color: var(--navy); font-weight: 800; text-decoration: underline; }
- 
-    /* QUICK INFO STRIP */
-    .info-strip {
-      background: var(--cream);
-      padding: 3rem 2rem;
-      border-bottom: 1px solid #e8e2d6;
-    }
- 
-    .info-strip-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
-    }
- 
-    .info-card {
-      text-align: center;
-      padding: 1.5rem;
-      background: var(--white);
-      border-radius: 12px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-    }
- 
-    .info-icon {
-      width: 48px;
-      height: 48px;
-      background: rgba(201,168,76,0.15);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1rem;
-      font-size: 1.3rem;
-    }
- 
-    .info-card h3 {
-      font-size: 1rem;
-      color: var(--navy);
-      margin-bottom: 0.5rem;
-    }
- 
-    .info-card p {
-      color: var(--gray);
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.88rem;
-      line-height: 1.6;
-    }
- 
-    /* SERVICE TIMES */
-    .services-section {
-      background: var(--white);
-    }
- 
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-      margin-top: 3rem;
-    }
- 
-    .service-card {
-      border: 2px solid #e8e2d6;
-      border-radius: 16px;
-      padding: 2rem;
-      transition: all 0.25s;
-      position: relative;
-      overflow: hidden;
-    }
- 
-    .service-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 4px;
-      background: var(--gold);
-      transform: scaleX(0);
-      transition: transform 0.25s;
-      transform-origin: left;
-    }
- 
-    .service-card:hover { border-color: var(--gold); box-shadow: 0 8px 30px rgba(0,0,0,0.1); transform: translateY(-3px); }
-    .service-card:hover::before { transform: scaleX(1); }
- 
-    .service-tag {
-      display: inline-block;
-      background: rgba(201,168,76,0.12);
-      color: var(--gold);
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      padding: 0.25rem 0.75rem;
-      border-radius: 20px;
-      margin-bottom: 1rem;
-    }
- 
-    .service-card h3 { font-size: 1.35rem; color: var(--navy); margin-bottom: 0.5rem; }
- 
-    .service-time {
-      font-size: 1.9rem;
-      font-weight: bold;
-      color: var(--navy);
-      font-family: 'Helvetica Neue', sans-serif;
-      margin-bottom: 0.25rem;
-    }
- 
-    .service-card .sub {
-      color: var(--gray);
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.88rem;
-      margin-bottom: 1rem;
-    }
- 
-    .service-detail {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--gray);
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.85rem;
-      margin-bottom: 0.4rem;
-    }
- 
-    .service-detail span:first-child { font-size: 0.9rem; }
- 
-    /* SERMONS */
-    .sermons-section { background: var(--cream); }
- 
-    .sermons-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 3rem;
-    }
- 
-    .see-all {
-      color: var(--gold);
-      text-decoration: none;
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 600;
-      border-bottom: 2px solid var(--gold);
-      padding-bottom: 2px;
-      transition: color 0.2s;
-      white-space: nowrap;
-    }
- 
-    .see-all:hover { color: #a8872e; }
- 
-    .sermons-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
-    }
- 
-    .sermon-card {
-      background: var(--white);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
-      transition: all 0.25s;
-    }
- 
-    .sermon-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.13); }
- 
-    .sermon-thumb {
-      height: 160px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
- 
-    .sermon-thumb.c1 { background: linear-gradient(135deg, #1a2e4a, #2d4a6e); }
-    .sermon-thumb.c2 { background: linear-gradient(135deg, #2e4a1a, #4a6e2d); }
-    .sermon-thumb.c3 { background: linear-gradient(135deg, #4a1a2e, #6e2d4a); }
- 
-    .sermon-play {
-      width: 56px;
-      height: 56px;
-      background: rgba(255,255,255,0.15);
-      border: 2px solid rgba(255,255,255,0.5);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.2s;
-      z-index: 2;
-    }
- 
-    .sermon-play:hover { background: var(--gold); border-color: var(--gold); }
- 
-    .sermon-play::after {
-      content: '';
-      width: 0;
-      height: 0;
-      border-style: solid;
-      border-width: 9px 0 9px 16px;
-      border-color: transparent transparent transparent var(--white);
-      margin-left: 3px;
-    }
- 
-    .sermon-series-badge {
-      position: absolute;
-      top: 1rem;
-      left: 1rem;
-      background: var(--gold);
-      color: var(--navy);
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      padding: 0.2rem 0.7rem;
-      border-radius: 20px;
-    }
- 
-    .sermon-body { padding: 1.5rem; }
- 
-    .sermon-meta {
-      display: flex;
-      gap: 1rem;
-      color: var(--gray);
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.78rem;
-      margin-bottom: 0.75rem;
-    }
- 
-    .sermon-body h3 {
-      font-size: 1.1rem;
-      color: var(--navy);
-      margin-bottom: 0.4rem;
-      line-height: 1.3;
-    }
- 
-    .sermon-body p {
-      color: var(--gray);
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.85rem;
-      line-height: 1.5;
-      margin-bottom: 1rem;
-    }
- 
-    .sermon-speaker {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      border-top: 1px solid var(--light-gray);
-      padding-top: 1rem;
-    }
- 
-    .speaker-avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.75rem;
-      font-weight: bold;
-      color: var(--white);
-    }
- 
-    .av1 { background: #1a2e4a; }
-    .av2 { background: #2e4a1a; }
-    .av3 { background: #6e2d4a; }
- 
-    .speaker-name {
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.85rem;
-      color: var(--navy);
-      font-weight: 600;
-    }
- 
-    .speaker-title {
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.75rem;
-      color: var(--gray);
-    }
- 
-    /* VOLUNTEER */
-    .volunteer-section {
-      background: var(--navy);
-      position: relative;
-      overflow: hidden;
-    }
- 
-    .volunteer-section::before {
-      content: '';
-      position: absolute;
-      top: -100px;
-      right: -100px;
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(201,168,76,0.1) 0%, transparent 70%);
-    }
- 
-    .volunteer-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5rem;
-      align-items: start;
-    }
- 
-    .volunteer-left .section-label { color: var(--gold-light); }
-    .volunteer-left .section-title { color: var(--white); }
-    .volunteer-left .section-sub { color: rgba(255,255,255,0.6); max-width: 100%; }
- 
-    .volunteer-areas {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.75rem;
-      margin-top: 2rem;
-    }
- 
-    .area-chip {
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 8px;
-      padding: 0.6rem 0.9rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: rgba(255,255,255,0.75);
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.85rem;
-    }
- 
-    .area-chip span:first-child { font-size: 1rem; }
- 
-    /* FORM */
-    .volunteer-form {
-      background: var(--white);
-      border-radius: 20px;
-      padding: 2.5rem;
-    }
- 
-    .volunteer-form h3 {
-      color: var(--navy);
-      font-size: 1.4rem;
-      margin-bottom: 0.4rem;
-    }
- 
-    .volunteer-form p {
-      color: var(--gray);
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.88rem;
-      margin-bottom: 1.75rem;
-    }
- 
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
- 
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      margin-bottom: 1.1rem;
-    }
- 
-    .form-group label {
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--navy);
-      letter-spacing: 0.3px;
-    }
- 
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      padding: 0.7rem 0.9rem;
-      border: 1.5px solid #ddd;
-      border-radius: 8px;
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.9rem;
-      color: #333;
-      background: var(--white);
-      transition: border-color 0.2s;
-      outline: none;
-    }
- 
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
-    }
- 
-    .form-group textarea { resize: vertical; min-height: 80px; }
- 
-    .form-submit {
-      width: 100%;
-      background: var(--gold);
-      color: var(--navy);
-      border: none;
-      padding: 0.9rem;
-      border-radius: 30px;
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-      margin-top: 0.5rem;
-    }
- 
-    .form-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
- 
-    .form-note {
-      text-align: center;
-      color: var(--gray);
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.78rem;
-      margin-top: 0.75rem;
-    }
- 
-    /* FOOTER */
-    footer {
-      background: #111a27;
-      padding: 4rem 2rem 2rem;
-      color: rgba(255,255,255,0.6);
-    }
- 
-    .footer-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
- 
-    .footer-top {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 3rem;
-      padding-bottom: 3rem;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      margin-bottom: 2rem;
-    }
- 
-    .footer-brand .nav-logo { padding: 0; margin-bottom: 1rem; }
-    .footer-brand p {
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.88rem;
-      line-height: 1.7;
-      margin-bottom: 1.25rem;
-    }
- 
-    .social-links { display: flex; gap: 0.75rem; }
-    .social-link {
-      width: 36px; height: 36px;
-      background: rgba(255,255,255,0.07);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      color: rgba(255,255,255,0.6);
-      text-decoration: none;
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.75rem;
-      font-weight: bold;
-      transition: background 0.2s;
-    }
- 
-    .social-link:hover { background: var(--gold); color: var(--navy); }
- 
-    .footer-col h4 {
-      color: var(--white);
-      font-size: 0.9rem;
-      letter-spacing: 0.5px;
-      margin-bottom: 1rem;
-    }
- 
-    .footer-col ul { list-style: none; }
-    .footer-col li { margin-bottom: 0.5rem; }
-    .footer-col a {
-      color: rgba(255,255,255,0.5);
-      text-decoration: none;
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.85rem;
-      transition: color 0.2s;
-    }
- 
-    .footer-col a:hover { color: var(--gold); }
- 
-    .footer-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-      font-family: 'Helvetica Neue', sans-serif;
-      font-size: 0.8rem;
-    }
- 
-    /* RESPONSIVE */
-    @media (max-width: 900px) {
-      .info-strip-inner { grid-template-columns: 1fr; max-width: 400px; }
-      .volunteer-inner { grid-template-columns: 1fr; gap: 3rem; }
-      .footer-top { grid-template-columns: 1fr 1fr; }
-    }
- 
-    @media (max-width: 640px) {
-      nav { padding: 0 1rem; }
-      .nav-links { display: none; }
-      .form-row { grid-template-columns: 1fr; }
-      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
-      .volunteer-areas { grid-template-columns: 1fr; }
-      .sermons-header { flex-direction: column; align-items: flex-start; }
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+```
+:root {
+  --cream: #F7F2EA;
+  --parchment: #EDE3D0;
+  --wood-light: #C4956A;
+  --wood: #9B6B3E;
+  --wood-dark: #6B4423;
+  --bark: #3D2B1A;
+  --ink: #1E1410;
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --sage: #7A8C6E;
+  --white: #FDFAF5;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Lora', Georgia, serif;
+  background-color: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 4rem;
+  background: rgba(247, 242, 234, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(155, 107, 62, 0.15);
+  transition: box-shadow 0.3s;
+}
+
+nav.scrolled { box-shadow: 0 2px 20px rgba(61, 43, 26, 0.12); }
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--wood-dark);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.nav-logo span {
+  display: block;
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--wood);
+  margin-top: -2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bark);
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 3px;
+  transition: color 0.2s;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover { color: var(--wood); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--wood);
+  padding: 0.6rem 1.4rem;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.nav-cta:hover { background: var(--wood-dark); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5rem 3rem 5rem 4rem;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 5vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--bark);
+  margin-bottom: 1.8rem;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--wood);
+}
+
+.hero-sub {
+  font-family: 'Lora', serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--wood-dark);
+  max-width: 420px;
+  margin-bottom: 2.5rem;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--wood);
+  padding: 1rem 2.2rem;
+  border: 2px solid var(--wood);
+  text-decoration: none;
+  transition: all 0.25s;
+  display: inline-block;
+}
+
+.btn-primary:hover {
+  background: var(--wood-dark);
+  border-color: var(--wood-dark);
+}
+
+.btn-secondary {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--wood);
+  background: transparent;
+  padding: 1rem 2.2rem;
+  border: 2px solid var(--wood-light);
+  text-decoration: none;
+  transition: all 0.25s;
+  display: inline-block;
+}
+
+.btn-secondary:hover {
+  background: var(--parchment);
+  border-color: var(--wood);
+}
+
+.hero-right {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-image-wrap {
+  position: absolute;
+  inset: 0;
+  background: var(--wood-dark);
+}
+
+.hero-image-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(155,107,62,0.3) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  z-index: 1;
+}
+
+.hero-cross {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  opacity: 0.12;
+}
+
+.hero-cross svg {
+  width: 280px;
+  height: 280px;
+}
+
+.hero-quote {
+  position: absolute;
+  bottom: 3rem;
+  left: 2.5rem;
+  right: 2.5rem;
+  z-index: 3;
+  color: var(--parchment);
+}
+
+.hero-quote blockquote {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 0.5rem;
+}
+
+.hero-quote cite {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.hero-ornament {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  width: 80px;
+  opacity: 0.25;
+  z-index: 3;
+}
+
+/* ── SERVICE BANNER ── */
+.service-banner {
+  background: var(--bark);
+  color: var(--parchment);
+  padding: 1.2rem 4rem;
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  flex-wrap: wrap;
+}
+
+.service-banner-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.service-banner-item .dot {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.service-banner-item p {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* ── SECTION SHARED ── */
+section { padding: 7rem 4rem; }
+
+.section-label {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.section-label::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  font-weight: 700;
+  color: var(--bark);
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--wood);
+}
+
+/* ── ABOUT ── */
+#about {
+  background: var(--white);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.about-text p {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--wood-dark);
+  margin-bottom: 1.2rem;
+}
+
+.about-pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.pillar {
+  padding: 1.5rem;
+  border-left: 3px solid var(--gold);
+  background: var(--cream);
+}
+
+.pillar h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--bark);
+  margin-bottom: 0.4rem;
+}
+
+.pillar p {
+  font-family: 'Lora', serif;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--wood-dark);
+  margin: 0;
+}
+
+.about-visual {
+  position: relative;
+}
+
+.about-card {
+  background: var(--wood-dark);
+  color: var(--parchment);
+  padding: 3.5rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-card::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 160px;
+  height: 160px;
+  border: 2px solid rgba(201, 168, 76, 0.2);
+  border-radius: 50%;
+}
+
+.about-card::after {
+  content: '';
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 240px;
+  height: 240px;
+  border: 2px solid rgba(201, 168, 76, 0.1);
+  border-radius: 50%;
+}
+
+.about-card-verse {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.about-card-ref {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.about-offset {
+  position: absolute;
+  bottom: -1.5rem;
+  right: -1.5rem;
+  width: 80%;
+  height: 80%;
+  border: 2px solid var(--parchment);
+  z-index: -1;
+}
+
+/* ── SERVICES ── */
+#services {
+  background: var(--cream);
+  text-align: center;
+}
+
+#services .section-label, #services .section-title {
+  text-align: center;
+}
+
+#services .section-label {
+  justify-content: center;
+}
+
+#services .section-label::before { display: none; }
+
+.services-subtitle {
+  font-family: 'Lora', serif;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--wood-dark);
+  max-width: 520px;
+  margin: 0 auto 3.5rem;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  max-width: 900px;
+  margin: 0 auto 4rem;
+  border: 1px solid var(--parchment);
+}
+
+.service-card {
+  padding: 3rem 2rem;
+  border-right: 1px solid var(--parchment);
+  position: relative;
+  transition: background 0.25s;
+}
+
+.service-card:last-child { border-right: none; }
+.service-card:hover { background: var(--white); }
+
+.service-day {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--wood);
+  margin-bottom: 0.3rem;
+}
+
+.service-time {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bark);
+  margin-bottom: 1rem;
+}
+
+.service-divider {
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+  margin: 0 auto 1rem;
+}
+
+.service-desc {
+  font-family: 'Lora', serif;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--wood-dark);
+}
+
+.services-address {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--wood);
+  margin-top: 1rem;
+}
+
+/* ── SERMONS ── */
+#sermons {
+  background: var(--bark);
+  color: var(--parchment);
+}
+
+#sermons .section-label { color: var(--gold-light); }
+#sermons .section-label::before { background: var(--gold-light); }
+#sermons .section-title { color: var(--parchment); }
+#sermons .section-title em { color: var(--gold-light); }
+
+.sermons-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.sermons-link {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(232, 201, 122, 0.3);
+  padding-bottom: 2px;
+  transition: border-color 0.2s;
+}
+
+.sermons-link:hover { border-color: var(--gold-light); }
+
+.sermons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5px;
+  background: rgba(255,255,255,0.05);
+}
+
+.sermon-card {
+  background: rgba(61, 43, 26, 0.6);
+  padding: 2.5rem 2rem;
+  transition: background 0.25s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.sermon-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: var(--gold);
+  transition: width 0.3s;
+}
+
+.sermon-card:hover { background: rgba(107, 68, 35, 0.5); }
+.sermon-card:hover::before { width: 100%; }
+
+.sermon-series {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+}
+
+.sermon-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--parchment);
+  line-height: 1.3;
+  margin-bottom: 0.6rem;
+}
+
+.sermon-speaker {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: rgba(237, 227, 208, 0.6);
+  margin-bottom: 1.2rem;
+}
+
+.sermon-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sermon-date {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(237, 227, 208, 0.45);
+}
+
+.sermon-play {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.sermon-play svg {
+  width: 12px;
+  height: 12px;
+  fill: var(--gold);
+  margin-left: 2px;
+}
+
+.sermon-card:hover .sermon-play {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.sermon-card:hover .sermon-play svg { fill: var(--bark); }
+
+/* ── CONTACT ── */
+#contact {
+  background: var(--parchment);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.contact-info p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--wood-dark);
+  margin-bottom: 2.5rem;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.contact-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.contact-item-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--wood);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-item-icon svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--parchment);
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.contact-item-text {
+  font-family: 'Raleway', sans-serif;
+}
+
+.contact-item-text .label {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--wood);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.contact-item-text .value {
+  font-size: 0.9rem;
+  color: var(--bark);
+}
+
+/* FORM */
+.contact-form {
+  background: var(--white);
+  padding: 3rem;
+}
+
+.form-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--bark);
+  margin-bottom: 0.5rem;
+}
+
+.form-subtitle {
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--wood);
+  margin-bottom: 2rem;
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.form-group label {
+  display: block;
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--wood);
+  margin-bottom: 0.4rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font-family: 'Lora', serif;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--cream);
+  border: 1px solid var(--parchment);
+  outline: none;
+  transition: border-color 0.2s;
+  appearance: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--wood);
+}
+
+.form-group textarea { resize: vertical; min-height: 100px; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-submit {
+  width: 100%;
+  padding: 1rem;
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--wood);
+  border: 2px solid var(--wood);
+  cursor: pointer;
+  transition: all 0.25s;
+  margin-top: 0.5rem;
+}
+
+.form-submit:hover { background: var(--wood-dark); border-color: var(--wood-dark); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink);
+  color: rgba(237, 227, 208, 0.5);
+  padding: 2.5rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--parchment);
+}
+
+footer p {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.footer-links a {
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(237, 227, 208, 0.4);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover { color: var(--gold-light); }
+
+/* ── ANIMATIONS ── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-up:nth-child(2) { transition-delay: 0.1s; }
+.fade-up:nth-child(3) { transition-delay: 0.2s; }
+.fade-up:nth-child(4) { transition-delay: 0.3s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .hero-left { padding: 4rem 1.5rem 3rem; }
+
+  .hero-right {
+    height: 320px;
+    position: relative;
+  }
+
+  section { padding: 4rem 1.5rem; }
+  #about, #contact { grid-template-columns: 1fr; gap: 2.5rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .service-card { border-right: none; border-bottom: 1px solid var(--parchment); }
+  .service-card:last-child { border-bottom: none; }
+  .sermons-grid { grid-template-columns: 1fr; }
+  .service-banner { padding: 1rem 1.5rem; gap: 1.5rem; }
+  footer { flex-direction: column; text-align: center; padding: 2rem 1.5rem; }
+  .about-pillars { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .contact-form { padding: 2rem 1.5rem; }
+  .sermons-header { flex-direction: column; align-items: flex-start; }
+}
+```
+
   </style>
 </head>
 <body>
- 
-<!-- ANNOUNCE BANNER -->
-<div class="announce">
-  <p>🌿 Easter Sunday is April 20th — <a href="#">Register for a special service</a></p>
-</div>
- 
-<!-- NAV -->
-<nav>
-  <a href="#" class="nav-logo">
-    <div class="cross"></div>
-    <span><em>Grace</em> Community Church</span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#">About</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#sermons">Sermons</a></li>
-    <li><a href="#">Ministries</a></li>
-    <li><a href="#volunteer">Give</a></li>
-    <li><a href="#volunteer" class="nav-cta">Volunteer</a></li>
-  </ul>
-</nav>
- 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg-pattern"></div>
-  <div class="hero-cross-bg"></div>
-  <div class="hero-content">
-    <div class="hero-eyebrow">Welcome Home</div>
-    <h1>A Community <span>Rooted in Grace,</span><br>Growing in Faith</h1>
-    <p>You belong here. Join us as we worship together, grow together,<br>and serve our community in the name of Jesus.</p>
-    <div class="hero-buttons">
-      <a href="#services" class="btn-primary">Plan Your Visit</a>
-      <a href="#sermons" class="btn-outline">Watch a Sermon</a>
-    </div>
-  </div>
-  <div class="hero-scroll">
-    <span>SCROLL</span>
-    <div class="scroll-dot"></div>
-  </div>
-</section>
- 
-<!-- QUICK INFO -->
-<div class="info-strip">
-  <div class="info-strip-inner">
-    <div class="info-card">
-      <div class="info-icon">📍</div>
-      <h3>Find Us</h3>
-      <p>4820 Maple Ridge Drive<br>Nashville, TN 37205</p>
-    </div>
-    <div class="info-card">
-      <div class="info-icon">🕐</div>
-      <h3>Service Times</h3>
-      <p>Sundays at 8:30 AM, 10:00 AM & 11:45 AM<br>Wednesdays at 7:00 PM</p>
-    </div>
-    <div class="info-card">
-      <div class="info-icon">📞</div>
-      <h3>Get in Touch</h3>
-      <p>(615) 555-0182<br>hello@gracenashville.org</p>
-    </div>
-  </div>
-</div>
- 
-<!-- SERVICE TIMES -->
-<section class="services-section" id="services">
-  <div class="container">
-    <div class="section-label">Join Us</div>
-    <h2 class="section-title">Service Times &amp; Locations</h2>
-    <p class="section-sub">Whether you're joining us for the first time or the thousandth, there's a seat for you at every gathering.</p>
- 
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="service-tag">Sunday Morning</div>
-        <h3>Early Service</h3>
-        <div class="service-time">8:30 AM</div>
-        <div class="sub">Sundays · Main Sanctuary</div>
-        <div class="service-detail"><span>🎵</span><span>Traditional worship &amp; communion</span></div>
-        <div class="service-detail"><span>👶</span><span>Nursery available (0–3 yrs)</span></div>
-        <div class="service-detail"><span>⏱</span><span>Approx. 60 minutes</span></div>
-      </div>
- 
-      <div class="service-card">
-        <div class="service-tag">Sunday Morning</div>
-        <h3>Mid-Morning Service</h3>
-        <div class="service-time">10:00 AM</div>
-        <div class="sub">Sundays · Main Sanctuary</div>
-        <div class="service-detail"><span>🎵</span><span>Contemporary worship</span></div>
-        <div class="service-detail"><span>👧</span><span>Kids Church (ages 4–12)</span></div>
-        <div class="service-detail"><span>⏱</span><span>Approx. 75 minutes</span></div>
-      </div>
- 
-      <div class="service-card">
-        <div class="service-tag">Sunday Morning</div>
-        <h3>Late Service</h3>
-        <div class="service-time">11:45 AM</div>
-        <div class="sub">Sundays · Main Sanctuary</div>
-        <div class="service-detail"><span>🎵</span><span>Contemporary worship</span></div>
-        <div class="service-detail"><span>🧑</span><span>Youth Group (ages 13–18)</span></div>
-        <div class="service-detail"><span>⏱</span><span>Approx. 75 minutes</span></div>
-      </div>
- 
-      <div class="service-card">
-        <div class="service-tag">Midweek</div>
-        <h3>Wednesday Gathering</h3>
-        <div class="service-time">7:00 PM</div>
-        <div class="sub">Wednesdays · Chapel</div>
-        <div class="service-detail"><span>📖</span><span>Deep-dive Bible study</span></div>
-        <div class="service-detail"><span>🙏</span><span>Corporate prayer &amp; worship</span></div>
-        <div class="service-detail"><span>⏱</span><span>Approx. 90 minutes</span></div>
+
+  <!-- NAV -->
+
+  <nav id="navbar">
+    <a href="#" class="nav-logo">
+      Grace Community
+      <span>Church · Est. 1987</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Service Times</a></li>
+      <li><a href="#sermons">Sermons</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Plan a Visit</a>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Welcome Home</p>
+      <h1>Where <em>Grace</em><br>Meets Community</h1>
+      <p class="hero-sub">A place to belong, to grow, and to serve. We're a church rooted in faith and built on relationship — and we'd love to have you join us.</p>
+      <div class="hero-buttons">
+        <a href="#services" class="btn-primary">Join Us Sunday</a>
+        <a href="#about" class="btn-secondary">Our Story</a>
       </div>
     </div>
+    <div class="hero-right">
+      <div class="hero-image-wrap">
+        <div class="hero-cross">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="42" y="10" width="16" height="80" fill="white"/>
+            <rect x="20" y="32" width="60" height="16" fill="white"/>
+          </svg>
+        </div>
+        <div class="hero-quote">
+          <blockquote>"Come to me, all who are weary and burdened, and I will give you rest."</blockquote>
+          <cite>Matthew 11:28</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE BANNER -->
+
+  <div class="service-banner">
+    <div class="service-banner-item">
+      <div class="dot"></div>
+      <p>Sundays · 9:00 & 11:00 AM</p>
+    </div>
+    <div class="service-banner-item">
+      <div class="dot"></div>
+      <p>Wednesdays · 6:30 PM</p>
+    </div>
+    <div class="service-banner-item">
+      <div class="dot"></div>
+      <p>123 Main Street · Anytown, USA</p>
+    </div>
   </div>
-</section>
- 
-<!-- SERMONS -->
-<section class="sermons-section" id="sermons">
-  <div class="container">
+
+  <!-- ABOUT -->
+
+  <section id="about">
+    <div class="about-text fade-up">
+      <p class="section-label">Our Story</p>
+      <h2 class="section-title">A church built on <em>faith, family,</em> and community.</h2>
+      <p>Since 1987, Grace Community Church has been a home for people seeking something real. We believe the church isn't a building — it's the people inside it, loving God and loving each other well.</p>
+      <p>Whether you're returning to faith or exploring it for the first time, you'll find a community here that will walk alongside you.</p>
+      <div class="about-pillars">
+        <div class="pillar">
+          <h4>Rooted in Scripture</h4>
+          <p>Verse-by-verse teaching that's honest, practical, and life-giving.</p>
+        </div>
+        <div class="pillar">
+          <h4>Open to All</h4>
+          <p>No matter where you've been, there's a seat for you at this table.</p>
+        </div>
+        <div class="pillar">
+          <h4>Strong Families</h4>
+          <p>Programs for every stage — kids, students, young adults, and beyond.</p>
+        </div>
+        <div class="pillar">
+          <h4>Serving Our City</h4>
+          <p>We believe the church exists for the good of the community around it.</p>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual fade-up">
+      <div class="about-card">
+        <p class="about-card-verse">"For where two or three gather in my name, there am I with them."</p>
+        <p class="about-card-ref">Matthew 18:20</p>
+      </div>
+      <div class="about-offset"></div>
+    </div>
+  </section>
+
+  <!-- SERVICE TIMES -->
+
+  <section id="services">
+    <p class="section-label">Join Us</p>
+    <h2 class="section-title">Service <em>Times</em></h2>
+    <p class="services-subtitle">We'd love to worship with you. Come as you are — there's no dress code, just an open door.</p>
+    <div class="services-grid fade-up">
+      <div class="service-card">
+        <p class="service-day">Sunday</p>
+        <p class="service-time">9:00 AM</p>
+        <div class="service-divider"></div>
+        <p class="service-desc">Traditional worship service with hymns, Scripture teaching, and communion on the first Sunday of each month.</p>
+      </div>
+      <div class="service-card">
+        <p class="service-day">Sunday</p>
+        <p class="service-time">11:00 AM</p>
+        <div class="service-divider"></div>
+        <p class="service-desc">Contemporary service with live worship, expository preaching, and kids ministry available for all ages.</p>
+      </div>
+      <div class="service-card">
+        <p class="service-day">Wednesday</p>
+        <p class="service-time">6:30 PM</p>
+        <div class="service-divider"></div>
+        <p class="service-desc">Midweek Bible study and prayer gathering. Youth group meets simultaneously for middle and high school students.</p>
+      </div>
+    </div>
+    <p class="services-address">123 Main Street · Anytown, USA · (555) 867-5309</p>
+  </section>
+
+  <!-- SERMONS -->
+
+  <section id="sermons">
     <div class="sermons-header">
       <div>
-        <div class="section-label">Message Archive</div>
-        <h2 class="section-title">Recent Sermons</h2>
+        <p class="section-label">Recent Messages</p>
+        <h2 class="section-title">Sermons & <em>Teaching</em></h2>
       </div>
-      <a href="#" class="see-all">Browse All Sermons →</a>
+      <a href="#" class="sermons-link">View Full Archive →</a>
     </div>
- 
-    <div class="sermons-grid">
+    <div class="sermons-grid fade-up">
       <div class="sermon-card">
-        <div class="sermon-thumb c1">
-          <div class="sermon-series-badge">Rooted Series</div>
-          <div class="sermon-play"></div>
-        </div>
-        <div class="sermon-body">
-          <div class="sermon-meta">
-            <span>March 23, 2026</span>
-            <span>·</span>
-            <span>38 min</span>
-          </div>
-          <h3>When the Ground Shifts Beneath You</h3>
-          <p>Finding stability in Christ when life feels unstable — a look at Psalm 46.</p>
-          <div class="sermon-speaker">
-            <div class="speaker-avatar av1">PD</div>
-            <div>
-              <div class="speaker-name">Pastor David Mercer</div>
-              <div class="speaker-title">Lead Pastor</div>
-            </div>
+        <p class="sermon-series">Series · The Psalms</p>
+        <h3 class="sermon-title">When God Feels Far Away</h3>
+        <p class="sermon-speaker">Pastor David Mercer</p>
+        <div class="sermon-meta">
+          <span class="sermon-date">April 20, 2025</span>
+          <div class="sermon-play">
+            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
           </div>
         </div>
       </div>
- 
       <div class="sermon-card">
-        <div class="sermon-thumb c2">
-          <div class="sermon-series-badge">Rooted Series</div>
-          <div class="sermon-play"></div>
-        </div>
-        <div class="sermon-body">
-          <div class="sermon-meta">
-            <span>March 16, 2026</span>
-            <span>·</span>
-            <span>42 min</span>
-          </div>
-          <h3>The Fruit of a Faithful Life</h3>
-          <p>What does it look like to bear fruit in every season? A study of John 15.</p>
-          <div class="sermon-speaker">
-            <div class="speaker-avatar av2">SL</div>
-            <div>
-              <div class="speaker-name">Sarah Lundberg</div>
-              <div class="speaker-title">Associate Pastor</div>
-            </div>
+        <p class="sermon-series">Series · The Psalms</p>
+        <h3 class="sermon-title">The Shepherd Who Stays</h3>
+        <p class="sermon-speaker">Pastor David Mercer</p>
+        <div class="sermon-meta">
+          <span class="sermon-date">April 13, 2025</span>
+          <div class="sermon-play">
+            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
           </div>
         </div>
       </div>
- 
       <div class="sermon-card">
-        <div class="sermon-thumb c3">
-          <div class="sermon-series-badge">Guest Speaker</div>
-          <div class="sermon-play"></div>
-        </div>
-        <div class="sermon-body">
-          <div class="sermon-meta">
-            <span>March 9, 2026</span>
-            <span>·</span>
-            <span>35 min</span>
-          </div>
-          <h3>Grace That Runs Deeper</h3>
-          <p>Exploring the relentless love of God in Romans 8 — you cannot be separated.</p>
-          <div class="sermon-speaker">
-            <div class="speaker-avatar av3">TR</div>
-            <div>
-              <div class="speaker-name">Dr. Thomas Reed</div>
-              <div class="speaker-title">Guest Speaker</div>
-            </div>
+        <p class="sermon-series">Series · The Psalms</p>
+        <h3 class="sermon-title">Praise Before the Answer</h3>
+        <p class="sermon-speaker">Pastor David Mercer</p>
+        <div class="sermon-meta">
+          <span class="sermon-date">April 6, 2025</span>
+          <div class="sermon-play">
+            <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
- 
-<!-- VOLUNTEER SIGN-UP -->
-<section class="volunteer-section" id="volunteer">
-  <div class="volunteer-inner">
-    <div class="volunteer-left">
-      <div class="section-label">Get Involved</div>
-      <h2 class="section-title" style="color: white;">Serve With Us &amp; Make a Difference</h2>
-      <p class="section-sub">There are so many ways to use your gifts here. Whatever your talents, we'd love to find a place where you can thrive and help others do the same.</p>
- 
-      <div class="volunteer-areas">
-        <div class="area-chip"><span>🎵</span> Worship Team</div>
-        <div class="area-chip"><span>👧</span> Children's Ministry</div>
-        <div class="area-chip"><span>🧑</span> Youth Group</div>
-        <div class="area-chip"><span>☕</span> Hospitality</div>
-        <div class="area-chip"><span>📷</span> Media &amp; Tech</div>
-        <div class="area-chip"><span>🚗</span> Parking &amp; Greeting</div>
-        <div class="area-chip"><span>🍽️</span> Community Outreach</div>
-        <div class="area-chip"><span>📚</span> Small Groups</div>
-      </div>
-    </div>
- 
-    <div class="volunteer-form">
-      <h3>Sign Up to Volunteer</h3>
-      <p>Fill out the form and our team will reach out within 48 hours.</p>
- 
-      <form onsubmit="handleSubmit(event)">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="fname">First Name</label>
-            <input type="text" id="fname" placeholder="Jane" />
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+    <div class="contact-info fade-up">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">We'd love to <em>hear from you.</em></h2>
+      <p>Whether you have questions, need prayer, or just want to know more about who we are — our door is always open. Reach out anytime.</p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           </div>
-          <div class="form-group">
-            <label for="lname">Last Name</label>
-            <input type="text" id="lname" placeholder="Doe" />
+          <div class="contact-item-text">
+            <span class="label">Address</span>
+            <span class="value">123 Main Street, Anytown, USA 12345</span>
           </div>
         </div>
- 
-        <div class="form-group">
-          <label for="email">Email Address</label>
-          <input type="email" id="email" placeholder="jane@email.com" />
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.44 2 2 0 0 1 3.57 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+          </div>
+          <div class="contact-item-text">
+            <span class="label">Phone</span>
+            <span class="value">(555) 867-5309</span>
+          </div>
         </div>
- 
-        <div class="form-group">
-          <label for="phone">Phone Number</label>
-          <input type="tel" id="phone" placeholder="(615) 555-0000" />
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="contact-item-text">
+            <span class="label">Email</span>
+            <span class="value">hello@gracecommunity.church</span>
+          </div>
         </div>
- 
-        <div class="form-group">
-          <label for="area">Area of Interest</label>
-          <select id="area">
-            <option value="">— Select a ministry area —</option>
-            <option>Worship Team</option>
-            <option>Children's Ministry</option>
-            <option>Youth Group</option>
-            <option>Hospitality</option>
-            <option>Media &amp; Tech</option>
-            <option>Parking &amp; Greeting</option>
-            <option>Community Outreach</option>
-            <option>Small Groups</option>
-          </select>
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+          </div>
+          <div class="contact-item-text">
+            <span class="label">Office Hours</span>
+            <span class="value">Mon – Fri · 9:00 AM – 4:00 PM</span>
+          </div>
         </div>
- 
-        <div class="form-group">
-          <label for="message">Anything else you'd like us to know?</label>
-          <textarea id="message" placeholder="I'm most available on Sunday mornings and have experience with..."></textarea>
-        </div>
- 
-        <button type="submit" class="form-submit" id="submitBtn">Submit My Interest</button>
-        <p class="form-note">We'll never share your info. ❤️</p>
-      </form>
-    </div>
-  </div>
-</section>
- 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a href="#" class="nav-logo">
-          <div class="cross"></div>
-          <span><em>Grace</em> Community Church</span>
-        </a>
-        <p>A welcoming church family in Nashville, Tennessee. We're passionate about people meeting Jesus and growing together in community.</p>
-        <div class="social-links">
-          <a href="#" class="social-link">f</a>
-          <a href="#" class="social-link">in</a>
-          <a href="#" class="social-link">yt</a>
-          <a href="#" class="social-link">ig</a>
-        </div>
-      </div>
- 
-      <div class="footer-col">
-        <h4>Visit</h4>
-        <ul>
-          <li><a href="#">Plan a Visit</a></li>
-          <li><a href="#">Service Times</a></li>
-          <li><a href="#">Directions</a></li>
-          <li><a href="#">Accessibility</a></li>
-          <li><a href="#">Parking</a></li>
-        </ul>
-      </div>
- 
-      <div class="footer-col">
-        <h4>Connect</h4>
-        <ul>
-          <li><a href="#">Small Groups</a></li>
-          <li><a href="#">Volunteer</a></li>
-          <li><a href="#">Prayer Requests</a></li>
-          <li><a href="#">Events Calendar</a></li>
-          <li><a href="#">Contact Us</a></li>
-        </ul>
-      </div>
- 
-      <div class="footer-col">
-        <h4>Resources</h4>
-        <ul>
-          <li><a href="#">Sermon Archive</a></li>
-          <li><a href="#">Podcast</a></li>
-          <li><a href="#">Bible Reading Plan</a></li>
-          <li><a href="#">Giving</a></li>
-          <li><a href="#">Church App</a></li>
-        </ul>
       </div>
     </div>
- 
-    <div class="footer-bottom">
-      <span>© 2026 Grace Community Church · Nashville, TN. All rights reserved.</span>
-      <span>Privacy Policy · Terms of Use</span>
+    <div class="contact-form fade-up">
+      <h3 class="form-title">Send Us a Message</h3>
+      <p class="form-subtitle">We'll get back to you within one business day.</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="first-name">First Name</label>
+          <input type="text" id="first-name" placeholder="John" />
+        </div>
+        <div class="form-group">
+          <label for="last-name">Last Name</label>
+          <input type="text" id="last-name" placeholder="Smith" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="john@email.com" />
+      </div>
+      <div class="form-group">
+        <label for="topic">I'd like to talk about…</label>
+        <select id="topic">
+          <option value="">Select a topic</option>
+          <option>Planning a Visit</option>
+          <option>Prayer Request</option>
+          <option>Kids & Family Ministry</option>
+          <option>Small Groups</option>
+          <option>Volunteering</option>
+          <option>General Question</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Tell us how we can help…"></textarea>
+      </div>
+      <button class="form-submit">Send Message</button>
     </div>
-  </div>
-</footer>
- 
-<script>
-  function handleSubmit(e) {
-    e.preventDefault();
-    const btn = document.getElementById('submitBtn');
-    btn.textContent = '✓ Thank you! We\'ll be in touch soon.';
-    btn.style.background = '#4a7c4e';
-    btn.style.color = '#fff';
-    btn.disabled = true;
-  }
-</script>
- 
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="footer-logo">Grace Community Church</div>
+    <p>© 2025 Grace Community Church · All Rights Reserved</p>
+    <ul class="footer-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#sermons">Sermons</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </footer>
+
+  <script>
+    // Nav scroll shadow
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Scroll reveal
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(el => {
+        if (el.isIntersecting) {
+          el.target.classList.add('visible');
+          observer.unobserve(el.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    // Form submit
+    document.querySelector('.form-submit').addEventListener('click', function() {
+      const first = document.getElementById('first-name').value;
+      const email = document.getElementById('email').value;
+      if (first && email) {
+        this.textContent = 'Message Sent ✓';
+        this.style.background = '#7A8C6E';
+        this.style.borderColor = '#7A8C6E';
+        setTimeout(() => {
+          this.textContent = 'Send Message';
+          this.style.background = '';
+          this.style.borderColor = '';
+        }, 3000);
+      }
+    });
+  </script>
+
 </body>
 </html>
